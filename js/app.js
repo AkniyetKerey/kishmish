@@ -11,7 +11,7 @@
 
   function getCategoryImage(catName) {
     const n = String(catName || '').toLowerCase();
-    if (n.includes('завтрак') || n.includes('таңғы')) return 'assets/img/tea-oriental.jpg';
+    if (n.includes('завтрак') || n.includes('таңғы')) return 'assets/img/breakfast-shakshuka.jpg';
     if (n.includes('салат')) return 'assets/img/salad-fresh.jpg';
     if (n.includes('перв') || n.includes('бірінші')) return 'assets/img/soup-tomyum.jpg';
     if (n.includes('лагман') || n.includes('цомян')) return 'assets/img/soup-lagman.jpg';
@@ -19,15 +19,48 @@
     if (n.includes('китай') || n.includes('жаровн')) return 'assets/img/eastern-kuyrdak.jpg';
     if (n.includes('fast') || n.includes('детск')) return 'assets/img/fastfood-combo.jpg';
     if (n.includes('шашлык') || n.includes('кәуәп')) return 'assets/img/shashlik-lamb.jpg';
-    if (n.includes('комбо') || n.includes('сет') && !n.includes('суши')) return 'assets/img/combo-platter.jpg';
+    if (n.includes('ролл') || n.includes('суши')) return 'assets/img/sushi-rolls.jpg';
+    if (n.includes('рыб') || n.includes('балық')) return 'assets/img/fish-salmon-grill.jpg';
+    if (n.includes('комбо') || n.includes('сет')) return 'assets/img/combo-platter.jpg';
     if (n.includes('банкет')) return 'assets/img/combo-platter.jpg';
     if (n.includes('пицц')) return 'assets/img/pizza-artisan.jpg';
-    if (n.includes('выпечк') || n.includes('нан') || n.includes('десерт')) return 'assets/img/eastern-manty.jpg';
-    if (n.includes('рыб') || n.includes('ролл') || n.includes('суши')) return 'assets/img/soup-tomyum.jpg';
-    if (n.includes('чай') || n.includes('кофе')) return 'assets/img/tea-oriental.jpg';
-    if (n.includes('лимонад') || n.includes('коктейл') || n.includes('напит')) return 'assets/img/drinks-lemonade.jpg';
+    if (n.includes('выпечк') || n.includes('нан')) return 'assets/img/bakery-khachapuri.jpg';
+    if (n.includes('десерт') || n.includes('торт')) return 'assets/img/dessert-cheesecake.jpg';
+    if (n.includes('кофе') || n.includes('коктейл') || n.includes('смузи')) return 'assets/img/coffee-latte.jpg';
+    if (n.includes('ice tea') || n.includes('холодный чай') || n.includes('фреш') || n.includes('лимонад') || n.includes('напит')) return 'assets/img/drinks-lemonade.jpg';
+    if (n.includes('чай')) return 'assets/img/tea-oriental.jpg';
     if (n.includes('соус')) return 'assets/img/shashlik-chicken.jpg';
     return 'assets/img/eastern-plov.jpg';
+  }
+
+  function getDishImage(item, catName) {
+    if (item && item.image) return item.image;
+    const name = String(item?.name || '').toLowerCase();
+    const cat = String(catName || item?._catName || '').toLowerCase();
+
+    // Specific dish-level photo matches for maximum visual variety
+    if (name.includes('стейк') || name.includes('рибай') || name.includes('тибон') || name.includes('пеппер') || name.includes('кефте')) return 'assets/img/steak-grill.jpg';
+    if (name.includes('плов')) return 'assets/img/eastern-plov.jpg';
+    if (name.includes('манты') || name.includes('пельмен') || name.includes('долма') || name.includes('самса') || name.includes('чебурек')) return 'assets/img/eastern-manty.jpg';
+    if (name.includes('қуырдақ') || name.includes('куырдак') || name.includes('бефстроганов') || name.includes('казан кебаб') || name.includes('жаровня')) return 'assets/img/eastern-kuyrdak.jpg';
+    if (name.includes('рамен') || name.includes('удон') || name.includes('лагман') || name.includes('цомян') || name.includes('кукси')) return 'assets/img/soup-lagman.jpg';
+    if (name.includes('семг') || name.includes('дорадо') || name.includes('форел') || name.includes('сазан') || name.includes('судак') || name.includes('фиш') || name.includes('морск') || name.includes('королевск') || name.includes('уха')) return 'assets/img/fish-salmon-grill.jpg';
+    if (name.includes('пицц') || name.includes('маргарита') || name.includes('салями')) return 'assets/img/pizza-artisan.jpg';
+    if (name.includes('ролл') || name.includes('филадельф') || name.includes('калифорн') || name.includes('темпура') || name.includes('маки') || name.includes('якудза') || name.includes('гейш')) return 'assets/img/sushi-rolls.jpg';
+    if (name.includes('чизкейк') || name.includes('торт') || name.includes('морожен')) return 'assets/img/dessert-cheesecake.jpg';
+    if (name.includes('сладост') || name.includes('сет к чаю') || name.includes('хачапури') || name.includes('баурсак') || name.includes('лепешк') || name.includes('хлеб') || name.includes('хычин') || name.includes('лахмаджун')) return 'assets/img/bakery-khachapuri.jpg';
+    if (name.includes('курин') || name.includes('крылышк') || name.includes('филе') || name.includes('грудк') || name.includes('бедр') || name.includes('наггетс')) {
+      if (cat.includes('шашлык') || cat.includes('вторые') || cat.includes('китай')) return 'assets/img/shashlik-chicken.jpg';
+    }
+    if (name.includes('бургер') || name.includes('донер') || name.includes('хот-дог') || name.includes('фри') || name.includes('дольки') || name.includes('комбо #')) return 'assets/img/fastfood-combo.jpg';
+    if (name.includes('кофе') || name.includes('американо') || name.includes('капучино') || name.includes('латте') || name.includes('флэт') || name.includes('раф') || name.includes('мокко')) return 'assets/img/coffee-latte.jpg';
+    if (name.includes('чайник') || name.includes('бокал') || name.includes('казахский чай') || name.includes('ташкентский чай') || name.includes('карак')) return 'assets/img/tea-oriental.jpg';
+    if (name.includes('лимонад') || name.includes('ice tea') || name.includes('фреш') || name.includes('коктейль') || name.includes('смузи') || name.includes('мохито')) return 'assets/img/drinks-lemonade.jpg';
+    if (name.includes('салат') || name.includes('цезарь') || name.includes('оливье') || name.includes('ачу-чук') || name.includes('фруктов')) return 'assets/img/salad-fresh.jpg';
+    if (name.includes('шашлык') || name.includes('люля') || name.includes('баранин') || name.includes('антрекот')) {
+      if (cat.includes('шашлык') || cat.includes('сет') || cat.includes('комбо')) return 'assets/img/shashlik-lamb.jpg';
+    }
+    return getCategoryImage(cat);
   }
 
   function catSlug(idx) {
@@ -239,7 +272,8 @@
       const catImg = getCategoryImage(cat.category);
       const items = Array.isArray(cat.items) ? cat.items : [];
       items.forEach(item => {
-        const enriched = { ...item, _catName: cat.category, _catImg: catImg };
+        const dishImg = getDishImage(item, cat.category);
+        const enriched = { ...item, _catName: cat.category, _catImg: dishImg || catImg };
         state.allItemsById.set(String(item.id), enriched);
         if (!item.frozen) {
           const isTrend = TRENDING_KEYWORDS.some(kw => String(item.name || '').toLowerCase().includes(kw));
@@ -294,22 +328,26 @@
     const card = document.createElement('article');
     card.className = `dish-card${isFrozen ? ' is-frozen' : ''}`;
     const title = displayName || item.name;
+    const imgSrc = getDishImage(item, item._catName);
     const desc = item.description ? `<p class="dish-desc">${escapeHtml(item.description)}</p>` : '';
+    const badge = isTrending && !isFrozen
+      ? '<span class="dish-badge">🔥 Хит</span>'
+      : (item.volume && !isFrozen ? `<span class="dish-badge">${escapeHtml(item.volume)}</span>` : '');
 
     card.innerHTML = `
-      <div class="dish-card__top">
-        ${isFrozen ? '<span class="dish-tag dish-tag--frozen">Временно недоступно</span>' : (isTrending ? '<span class="dish-tag">🔥 Хит</span>' : '')}
-        <h4 class="dish-title">${escapeHtml(title)}</h4>
-        ${desc}
+      <div class="dish-media">
+        <img src="${imgSrc}" alt="${escapeHtml(title)}" loading="lazy">
+        ${badge}
+        ${isFrozen ? '<div class="dish-frozen-overlay"><span class="dish-frozen-pill">Временно недоступно</span></div>' : ''}
+        <div class="card-action" data-item-ctrl="${item.id}"></div>
       </div>
-      <div class="dish-card__foot">
-        <span class="dish-price">${isFrozen ? '—' : fmtPrice(item.price)}</span>
-        <div data-item-ctrl="${item.id}"></div>
-      </div>
+      <h4 class="dish-title">${escapeHtml(title)}</h4>
+      ${desc}
+      <span class="dish-price">${isFrozen ? '—' : fmtPrice(item.price)}</span>
     `;
 
     renderCardControl(card.querySelector('[data-item-ctrl]'), item.id, isFrozen);
-    card.addEventListener('click', () => openSimpleDishSheet(item, title));
+    card.addEventListener('click', () => openSimpleDishSheet({ ...item, _catImg: imgSrc }, title));
     return card;
   }
 
@@ -339,27 +377,28 @@
     const isFrozen = Boolean(product.frozen);
     const sizes = Array.isArray(product.sizes) ? product.sizes : [];
     const minPrice = sizes.length ? Math.min(...sizes.map(s => Number(s.price) || 0)) : 0;
+    const imgSrc = catImg || getCategoryImage(catName);
 
     const card = document.createElement('article');
     card.className = `dish-card${isFrozen ? ' is-frozen' : ''}`;
     const sizesLabel = sizes.map(s => s.volume).join(' · ');
 
     card.innerHTML = `
-      <div class="dish-card__top">
-        ${isFrozen ? '<span class="dish-tag dish-tag--frozen">Временно недоступно</span>' : `<span class="dish-tag">${escapeHtml(sizesLabel || 'Объёмы')}</span>`}
-        <h4 class="dish-title">${escapeHtml(product.name)}</h4>
+      <div class="dish-media">
+        <img src="${imgSrc}" alt="${escapeHtml(product.name)}" loading="lazy">
+        ${!isFrozen ? `<span class="dish-badge">${escapeHtml(sizesLabel || 'Объёмы')}</span>` : ''}
+        ${isFrozen ? '<div class="dish-frozen-overlay"><span class="dish-frozen-pill">Временно недоступно</span></div>' : ''}
+        <div class="card-action" data-product-ctrl></div>
       </div>
-      <div class="dish-card__foot">
-        <span class="dish-price">${isFrozen ? '—' : `от ${fmtPrice(minPrice)}`}</span>
-        <div data-product-ctrl></div>
-      </div>
+      <h4 class="dish-title">${escapeHtml(product.name)}</h4>
+      <span class="dish-price">${isFrozen ? '—' : `от ${fmtPrice(minPrice)}`}</span>
     `;
 
     const ctrlSlot = card.querySelector('[data-product-ctrl]');
-    ctrlSlot._syncSizeCtrl = () => renderSizePickerControl(ctrlSlot, product, catName, catImg);
+    ctrlSlot._syncSizeCtrl = () => renderSizePickerControl(ctrlSlot, product, catName, imgSrc);
     ctrlSlot._syncSizeCtrl();
 
-    card.addEventListener('click', () => openSizePickerSheet(product, catName, catImg));
+    card.addEventListener('click', () => openSizePickerSheet(product, catName, imgSrc));
     return card;
   }
 

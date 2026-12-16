@@ -458,94 +458,131 @@ a { color: inherit; text-decoration: none; }
 .hits-rail::-webkit-scrollbar { display: none; }
 
 .hits-rail .dish-card {
-  flex: 0 0 185px;
+  flex: 0 0 162px;
   scroll-snap-align: start;
 }
 
 /* =========================================================
-   DISH CARDS (CLEAN EDITORIAL WHITE-EMERALD 2-COL GRID)
+   DISH CARDS (MANGAL-CITY STYLE 2-COL PORTRAIT PHOTO CARDS)
    ========================================================= */
 .dish-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 11px;
+  gap: 14px 12px;
 }
 
 .dish-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 13px;
-  min-height: 146px;
+  cursor: pointer;
+}
+
+.dish-media {
+  position: relative;
+  aspect-ratio: 6 / 6.7;
   border-radius: var(--radius-md);
+  overflow: hidden;
   background: var(--bg-card);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
-  cursor: pointer;
-  transition: transform 0.18s var(--ease), border-color 0.2s ease, box-shadow 0.2s ease;
+  margin-bottom: 9px;
 }
 
-.dish-card:hover {
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+.dish-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s var(--ease);
 }
 
-.dish-card.is-frozen {
-  opacity: 0.62;
-  background: var(--bg-elevated);
+.dish-card:hover .dish-media img {
+  transform: scale(1.045);
 }
 
-.dish-card__top {
-  margin-bottom: 12px;
+.dish-card.is-frozen .dish-media img {
+  filter: grayscale(0.85) brightness(0.65);
 }
 
-.dish-tag {
-  display: inline-block;
-  margin-bottom: 6px;
-  padding: 2px 8px;
+.dish-card.is-frozen .dish-title,
+.dish-card.is-frozen .dish-price,
+.dish-card.is-frozen .dish-desc {
+  opacity: 0.56;
+}
+
+.dish-frozen-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  background: rgba(14, 24, 18, 0.36);
+  pointer-events: none;
+}
+
+.dish-frozen-pill {
+  padding: 6px 11px;
   border-radius: var(--radius-pill);
-  background: var(--green-soft);
-  color: var(--green-deep);
+  background: rgba(16, 26, 20, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #E2F5EA;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+.dish-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  max-width: calc(100% - 16px);
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(14, 30, 20, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #86EFAC;
   font-size: 10.5px;
   font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.dish-tag--frozen {
-  background: rgba(100, 116, 139, 0.16);
-  color: var(--text-secondary);
+.card-action {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
 }
 
 .dish-title {
-  margin: 0 0 5px;
-  font-size: 14px;
+  margin: 0 0 3px;
+  font-size: 13.5px;
   font-weight: 700;
-  line-height: 1.28;
+  line-height: 1.26;
   color: var(--text-primary);
-}
-
-.dish-desc {
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.35;
-  color: var(--text-secondary);
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-.dish-card__foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
+.dish-desc {
+  margin: 0 0 5px;
+  font-size: 11.5px;
+  line-height: 1.32;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .dish-price {
+  margin-top: auto;
   font-size: 15px;
   font-weight: 800;
   color: var(--green);
@@ -553,38 +590,42 @@ a { color: inherit; text-decoration: none; }
 }
 
 .add-circle {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  background: var(--green);
-  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.96);
+  color: #15803D;
   display: grid;
   place-items: center;
-  font-size: 21px;
-  font-weight: 600;
+  font-size: 22px;
+  font-weight: 700;
   line-height: 1;
-  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
-  transition: transform 0.15s var(--ease), background 0.15s ease;
+  box-shadow: 0 4px 14px rgba(10, 30, 18, 0.3);
+  transition: transform 0.16s var(--ease), background 0.16s ease, color 0.16s ease;
 }
 
-.add-circle:hover { background: var(--green-bright); transform: scale(1.06); }
+.add-circle:hover {
+  background: var(--green);
+  color: #FFFFFF;
+  transform: scale(1.06);
+}
 .add-circle:active { transform: scale(0.94); }
 
 .pill-stepper {
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  height: 34px;
+  height: 36px;
   padding: 0 4px;
   border-radius: var(--radius-pill);
   background: var(--green);
   color: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+  box-shadow: 0 4px 14px rgba(10, 30, 18, 0.34);
 }
 
 .pill-stepper button {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -593,7 +634,7 @@ a { color: inherit; text-decoration: none; }
   color: #FFFFFF;
 }
 
-.pill-stepper button:hover { background: rgba(255, 255, 255, 0.18); }
+.pill-stepper button:hover { background: rgba(255, 255, 255, 0.2); }
 
 .pill-stepper span {
   min-width: 18px;
