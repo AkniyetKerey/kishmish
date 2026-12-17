@@ -11,25 +11,28 @@
 
   function getCategoryImage(catName) {
     const n = String(catName || '').toLowerCase();
-    if (n.includes('завтрак') || n.includes('таңғы')) return 'assets/img/breakfast-shakshuka.jpg';
+    if (n.includes('завтрак') || n.includes('таңғы')) return 'assets/img/breakfast-eggs.jpg';
     if (n.includes('салат')) return 'assets/img/salad-fresh.jpg';
-    if (n.includes('перв') || n.includes('бірінші')) return 'assets/img/soup-tomyum.jpg';
+    if (n.includes('перв') || n.includes('бірінші')) return 'assets/img/soup-borsch.jpg';
     if (n.includes('лагман') || n.includes('цомян')) return 'assets/img/soup-lagman.jpg';
     if (n.includes('паста')) return 'assets/img/euro-pasta.jpg';
     if (n.includes('китай') || n.includes('жаровн')) return 'assets/img/eastern-kuyrdak.jpg';
-    if (n.includes('fast') || n.includes('детск')) return 'assets/img/fastfood-combo.jpg';
+    if (n.includes('детск') || n.includes('гарнир')) return 'assets/img/kids-cutlets.jpg';
+    if (n.includes('fast')) return 'assets/img/fastfood-combo.jpg';
     if (n.includes('шашлык') || n.includes('кәуәп')) return 'assets/img/shashlik-lamb.jpg';
+    if (n.includes('соус')) return 'assets/img/sauces-dip.jpg';
     if (n.includes('ролл') || n.includes('суши')) return 'assets/img/sushi-rolls.jpg';
     if (n.includes('рыб') || n.includes('балық')) return 'assets/img/fish-salmon-grill.jpg';
-    if (n.includes('комбо') || n.includes('сет')) return 'assets/img/combo-platter.jpg';
-    if (n.includes('банкет')) return 'assets/img/combo-platter.jpg';
+    if (n.includes('комбо') || n.includes('сет') || n.includes('банкет')) return 'assets/img/combo-platter.jpg';
     if (n.includes('пицц')) return 'assets/img/pizza-artisan.jpg';
-    if (n.includes('выпечк') || n.includes('нан')) return 'assets/img/bakery-khachapuri.jpg';
-    if (n.includes('десерт') || n.includes('торт')) return 'assets/img/dessert-cheesecake.jpg';
-    if (n.includes('кофе') || n.includes('коктейл') || n.includes('смузи')) return 'assets/img/coffee-latte.jpg';
-    if (n.includes('ice tea') || n.includes('холодный чай') || n.includes('фреш') || n.includes('лимонад') || n.includes('напит')) return 'assets/img/drinks-lemonade.jpg';
+    if (n.includes('выпечк') || n.includes('нан')) return 'assets/img/bakery-bread.jpg';
+    if (n.includes('десерт') || n.includes('торт')) return 'assets/img/dessert-cake.jpg';
+    if (n.includes('кофе')) return 'assets/img/coffee-latte.jpg';
+    if (n.includes('коктейл') || n.includes('смузи')) return 'assets/img/drink-milkshake.jpg';
+    if (n.includes('фреш')) return 'assets/img/drink-fresh.jpg';
+    if (n.includes('холодные напитки')) return 'assets/img/drink-cola.jpg';
+    if (n.includes('ice tea') || n.includes('холодный чай') || n.includes('лимонад')) return 'assets/img/drinks-lemonade.jpg';
     if (n.includes('чай')) return 'assets/img/tea-oriental.jpg';
-    if (n.includes('соус')) return 'assets/img/shashlik-chicken.jpg';
     return 'assets/img/eastern-plov.jpg';
   }
 
@@ -38,28 +41,95 @@
     const name = String(item?.name || '').toLowerCase();
     const cat = String(catName || item?._catName || '').toLowerCase();
 
-    // Specific dish-level photo matches for maximum visual variety
-    if (name.includes('стейк') || name.includes('рибай') || name.includes('тибон') || name.includes('пеппер') || name.includes('кефте')) return 'assets/img/steak-grill.jpg';
+    // 1. Завтраки
+    if (cat.includes('завтрак') || cat.includes('таңғы')) {
+      if (name.includes('каша')) return 'assets/img/breakfast-porridge.jpg';
+      if (name.includes('сэндвич')) return 'assets/img/breakfast-sandwich.jpg';
+      return 'assets/img/breakfast-eggs.jpg';
+    }
+
+    // 2. Салаты
+    if (cat.includes('салат')) return 'assets/img/salad-fresh.jpg';
+
+    // 3. Первые блюда / Супы
+    if (cat.includes('перв') || cat.includes('бірінші')) {
+      if (name.includes('том ям')) return 'assets/img/soup-tomyum.jpg';
+      if (name.includes('лагман') || name.includes('кукси')) return 'assets/img/soup-lagman.jpg';
+      if (name.includes('пельмен')) return 'assets/img/eastern-manty.jpg';
+      if (name.includes('уха')) return 'assets/img/fish-salmon-grill.jpg';
+      return 'assets/img/soup-borsch.jpg';
+    }
+
+    // 4. Паста, Лагманы, Цомяны, Пицца, Роллы, Рыба, Соусы
+    if (cat.includes('паста')) return 'assets/img/euro-pasta.jpg';
+    if (cat.includes('лагман') || cat.includes('цомян')) return 'assets/img/soup-lagman.jpg';
+    if (cat.includes('пицц')) return 'assets/img/pizza-artisan.jpg';
+    if (cat.includes('ролл') || cat.includes('суши')) return 'assets/img/sushi-rolls.jpg';
+    if (cat.includes('рыб') || cat.includes('балық')) return 'assets/img/fish-salmon-grill.jpg';
+    if (cat.includes('соус')) return 'assets/img/sauces-dip.jpg';
+
+    // 5. Выпечка
+    if (cat.includes('выпечк') || cat.includes('нан')) return 'assets/img/bakery-bread.jpg';
+
+    // 6. Fast-Food
+    if (cat.includes('fast')) {
+      if (name.includes('донер') || name.includes('хот-дог')) return 'assets/img/fastfood-doner.jpg';
+      if (name.includes('крылышк')) return 'assets/img/fastfood-wings.jpg';
+      return 'assets/img/fastfood-combo.jpg';
+    }
+
+    // 7. Детское меню и Гарниры
+    if (cat.includes('детск') || cat.includes('гарнир')) {
+      if (name.includes('фри') || name.includes('дольк')) return 'assets/img/garnish-fries.jpg';
+      if (name.includes('наггетс')) return 'assets/img/fastfood-wings.jpg';
+      if (name.includes('рис')) return 'assets/img/eastern-plov.jpg';
+      return 'assets/img/kids-cutlets.jpg';
+    }
+
+    // 8. Шашлыки
+    if (cat.includes('шашлык') || cat.includes('кәуәп')) {
+      if (name.includes('курин') || name.includes('утин')) return 'assets/img/shashlik-chicken.jpg';
+      return 'assets/img/shashlik-lamb.jpg';
+    }
+
+    // 9. Китай Жаровня
+    if (cat.includes('китай') || cat.includes('жаровн')) {
+      if (name.includes('фри')) return 'assets/img/garnish-fries.jpg';
+      if (name.includes('куриц')) return 'assets/img/shashlik-chicken.jpg';
+      return 'assets/img/eastern-kuyrdak.jpg';
+    }
+
+    // 10. Десерты / Торты
+    if (cat.includes('десерт') || cat.includes('торт')) {
+      if (name.includes('чизкейк')) return 'assets/img/dessert-cheesecake.jpg';
+      if (name.includes('морожен')) return 'assets/img/dessert-icecream.jpg';
+      if (name.includes('сладост') || name.includes('сет к чаю')) return 'assets/img/dessert-sweets.jpg';
+      return 'assets/img/dessert-cake.jpg';
+    }
+
+    // 11. Напитки / Бар
+    if (cat.includes('кофе')) return 'assets/img/coffee-latte.jpg';
+    if (cat.includes('коктейл') || cat.includes('смузи')) return 'assets/img/drink-milkshake.jpg';
+    if (cat.includes('фреш')) return 'assets/img/drink-fresh.jpg';
+    if (cat.includes('холодные напитки')) return 'assets/img/drink-cola.jpg';
+    if (cat.includes('ice tea') || cat.includes('холодный чай') || cat.includes('лимонад')) return 'assets/img/drinks-lemonade.jpg';
+    if (cat.includes('чай')) return 'assets/img/tea-oriental.jpg';
+
+    // 12. Вторые блюда, Комбо и Банкетное меню (точный подбор по названию)
     if (name.includes('плов')) return 'assets/img/eastern-plov.jpg';
     if (name.includes('манты') || name.includes('пельмен') || name.includes('долма') || name.includes('самса') || name.includes('чебурек')) return 'assets/img/eastern-manty.jpg';
-    if (name.includes('қуырдақ') || name.includes('куырдак') || name.includes('бефстроганов') || name.includes('казан кебаб') || name.includes('жаровня')) return 'assets/img/eastern-kuyrdak.jpg';
-    if (name.includes('рамен') || name.includes('удон') || name.includes('лагман') || name.includes('цомян') || name.includes('кукси')) return 'assets/img/soup-lagman.jpg';
-    if (name.includes('семг') || name.includes('дорадо') || name.includes('форел') || name.includes('сазан') || name.includes('судак') || name.includes('фиш') || name.includes('морск') || name.includes('королевск') || name.includes('уха')) return 'assets/img/fish-salmon-grill.jpg';
-    if (name.includes('пицц') || name.includes('маргарита') || name.includes('салями')) return 'assets/img/pizza-artisan.jpg';
-    if (name.includes('ролл') || name.includes('филадельф') || name.includes('калифорн') || name.includes('темпура') || name.includes('маки') || name.includes('якудза') || name.includes('гейш')) return 'assets/img/sushi-rolls.jpg';
-    if (name.includes('чизкейк') || name.includes('торт') || name.includes('морожен')) return 'assets/img/dessert-cheesecake.jpg';
-    if (name.includes('сладост') || name.includes('сет к чаю') || name.includes('хачапури') || name.includes('баурсак') || name.includes('лепешк') || name.includes('хлеб') || name.includes('хычин') || name.includes('лахмаджун')) return 'assets/img/bakery-khachapuri.jpg';
-    if (name.includes('курин') || name.includes('крылышк') || name.includes('филе') || name.includes('грудк') || name.includes('бедр') || name.includes('наггетс')) {
-      if (cat.includes('шашлык') || cat.includes('вторые') || cat.includes('китай')) return 'assets/img/shashlik-chicken.jpg';
-    }
-    if (name.includes('бургер') || name.includes('донер') || name.includes('хот-дог') || name.includes('фри') || name.includes('дольки') || name.includes('комбо #')) return 'assets/img/fastfood-combo.jpg';
-    if (name.includes('кофе') || name.includes('американо') || name.includes('капучино') || name.includes('латте') || name.includes('флэт') || name.includes('раф') || name.includes('мокко')) return 'assets/img/coffee-latte.jpg';
-    if (name.includes('чайник') || name.includes('бокал') || name.includes('казахский чай') || name.includes('ташкентский чай') || name.includes('карак')) return 'assets/img/tea-oriental.jpg';
-    if (name.includes('лимонад') || name.includes('ice tea') || name.includes('фреш') || name.includes('коктейль') || name.includes('смузи') || name.includes('мохито')) return 'assets/img/drinks-lemonade.jpg';
-    if (name.includes('салат') || name.includes('цезарь') || name.includes('оливье') || name.includes('ачу-чук') || name.includes('фруктов')) return 'assets/img/salad-fresh.jpg';
-    if (name.includes('шашлык') || name.includes('люля') || name.includes('баранин') || name.includes('антрекот')) {
-      if (cat.includes('шашлык') || cat.includes('сет') || cat.includes('комбо')) return 'assets/img/shashlik-lamb.jpg';
-    }
+    if (name.includes('қуырдақ') || name.includes('куырдак') || name.includes('бефстроганов') || name.includes('дапанджи') || name.includes('дапанру') || name.includes('говядина под')) return 'assets/img/eastern-kuyrdak.jpg';
+    if (name.includes('стейк') || name.includes('кефте') || name.includes('мясной микс') || name.includes('бризоль')) return 'assets/img/steak-grill.jpg';
+    if (name.includes('рамен') || name.includes('удон')) return 'assets/img/soup-lagman.jpg';
+    if (name.includes('фиш') || name.includes('семг') || name.includes('морск') || name.includes('королевск')) return 'assets/img/fish-salmon-grill.jpg';
+    if (name.includes('комбо #1') || name.includes('комбо #2')) return 'assets/img/fastfood-combo.jpg';
+    if (name.includes('комбо #3') || name.includes('комбо #4')) return 'assets/img/fastfood-doner.jpg';
+    if (name.includes('сет мега') || name.includes('сет трио')) return 'assets/img/fastfood-wings.jpg';
+    if (name.includes('пицца')) return 'assets/img/pizza-artisan.jpg';
+    if (name.includes('куриц') || name.includes('куриное')) return 'assets/img/shashlik-chicken.jpg';
+    if (name.includes('фруктов')) return 'assets/img/dessert-sweets.jpg';
+    if (name.includes('бешбармак') || name.includes('қойдың') || name.includes('сырне') || name.includes('сет') || name.includes('ассорти')) return 'assets/img/combo-platter.jpg';
+
     return getCategoryImage(cat);
   }
 
